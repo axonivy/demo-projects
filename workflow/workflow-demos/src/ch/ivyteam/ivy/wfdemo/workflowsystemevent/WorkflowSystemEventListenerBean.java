@@ -72,9 +72,10 @@ public class WorkflowSystemEventListenerBean extends AbstractProcessStartEventBe
 
   @Override
   public void editor(ProgramUiBuilder ui) {
-    ui.label("System event to listen for").create();
-    ui.textField(WORKFLOW_SYSTEM_EVENT_KEY).create();
-    ui.label("Must be one of"
+    ui.macroField(WORKFLOW_SYSTEM_EVENT_KEY)
+        .label("System event to listen for")
+        .create();
+    ui.text("Must be one of"
         + "\n- " + WorkflowSystemEvent.TASK_CREATED
         + "\n- " + WorkflowSystemEvent.TASK_CHANGED
         + "\n- " + WorkflowSystemEvent.CASE_CREATED
