@@ -69,6 +69,7 @@
         <artifactId>openapi-codegen</artifactId>
         <executions>
           <execution>
+            <?m2e execute onConfiguration?>
             <id>petstore.codegen</id>
             <phase>generate-sources</phase>
             <goals>
@@ -88,6 +89,7 @@
         <artifactId>cxf-client-codegen</artifactId>
         <executions>
           <execution>
+            <?m2e ignore?>
             <id>personService.codegen</id>
             <phase>generate-sources</phase>
             <goals>
