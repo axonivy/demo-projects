@@ -7,6 +7,11 @@
   "remoteUser": "vscode",
   "updateRemoteUserUID": false,
   "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "protocol": "https"
+    }
+  },
   "postCreateCommand": "sudo chown vscode:vscode /home/vscode/.m2 /home/vscode/.m2/repository",
   "features": {
     "ghcr.io/devcontainers/features/java:1": {
