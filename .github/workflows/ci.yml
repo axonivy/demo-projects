@@ -13,7 +13,6 @@ on:
 
 jobs:
   build:
-    uses: axonivy-market/github-workflows/.github/workflows/dev.yml@v6
+    uses: axonivy-market/github-workflows/.github/workflows/dev.yml@v14
     with:
-      ivyPluginVersion: 14.0.0-SNAPSHOT
       mvnArgs: -Dmaven.test.skip=true # We run the tests on our Jenkins CI
