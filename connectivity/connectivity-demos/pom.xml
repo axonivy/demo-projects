@@ -5,7 +5,7 @@
   <parent>
     <groupId>com.axonivy.ivy.api</groupId>
     <artifactId>ivy-project-parent</artifactId>
-    <version>14.0.3-SNAPSHOT</version>
+    <version>14.0.4-SNAPSHOT</version>
     <relativePath></relativePath>
   </parent>
   <groupId>com.axonivy.demo</groupId>
@@ -69,7 +69,6 @@
         <artifactId>openapi-codegen</artifactId>
         <executions>
           <execution>
-            <?m2e execute onConfiguration?>
             <id>petstore.codegen</id>
             <phase>generate-sources</phase>
             <goals>
@@ -89,7 +88,6 @@
         <artifactId>cxf-client-codegen</artifactId>
         <executions>
           <execution>
-            <?m2e ignore?>
             <id>personService.codegen</id>
             <phase>generate-sources</phase>
             <goals>
