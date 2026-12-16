@@ -5,7 +5,7 @@
   <parent>
     <groupId>com.axonivy.ivy.api</groupId>
     <artifactId>ivy-project-parent</artifactId>
-    <version>14.0.3-SNAPSHOT</version>
+    <version>14.0.4-SNAPSHOT</version>
     <relativePath></relativePath>
   </parent>
   <groupId>com.axonivy.demo</groupId>
@@ -59,6 +59,49 @@
     </repository>
   </repositories>
   <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.eclipse.m2e</groupId>
+          <artifactId>lifecycle-mapping</artifactId>
+          <version>1.0.0</version>
+          <configuration>
+            <lifecycleMappingMetadata>
+              <pluginExecutions>
+                <pluginExecution>
+                  <pluginExecutionFilter>
+                    <groupId>com.axonivy.ivy.tool.rest</groupId>
+                    <artifactId>openapi-codegen</artifactId>
+                    <versionRange>[2.0.3,)</versionRange>
+                    <goals>
+                      <goal>generate-openapi-client</goal>
+                    </goals>
+                  </pluginExecutionFilter>
+                  <action>
+                    <execute>
+                      <runOnConfiguration>true</runOnConfiguration>
+                    </execute>
+                  </action>
+                </pluginExecution>
+                <pluginExecution>
+                  <pluginExecutionFilter>
+                    <groupId>com.axonivy.ivy.tool.soap</groupId>
+                    <artifactId>cxf-client-codegen</artifactId>
+                    <versionRange>[2.0.2,)</versionRange>
+                    <goals>
+                      <goal>generate-cxf-client</goal>
+                    </goals>
+                  </pluginExecutionFilter>
+                  <action>
+                    <ignore/>
+                  </action>
+                </pluginExecution>
+              </pluginExecutions>
+            </lifecycleMappingMetadata>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
     <plugins>
       <plugin>
         <groupId>com.axonivy.ivy.ci</groupId>
@@ -69,7 +112,6 @@
         <artifactId>openapi-codegen</artifactId>
         <executions>
           <execution>
-            <?m2e execute onConfiguration?>
             <id>petstore.codegen</id>
             <phase>generate-sources</phase>
             <goals>
@@ -89,7 +131,6 @@
         <artifactId>cxf-client-codegen</artifactId>
         <executions>
           <execution>
-            <?m2e ignore?>
             <id>personService.codegen</id>
             <phase>generate-sources</phase>
             <goals>
