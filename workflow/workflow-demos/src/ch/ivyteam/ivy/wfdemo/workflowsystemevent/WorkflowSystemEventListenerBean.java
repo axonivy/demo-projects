@@ -1,6 +1,7 @@
 package ch.ivyteam.ivy.wfdemo.workflowsystemevent;
 
 import java.util.EnumSet;
+import java.util.List;
 
 import ch.ivyteam.ivy.event.ISystemEventListener;
 import ch.ivyteam.ivy.event.SystemEvent;
@@ -10,6 +11,7 @@ import ch.ivyteam.ivy.process.eventstart.IProcessStartEventBeanRuntime;
 import ch.ivyteam.ivy.process.extension.ProgramConfig;
 import ch.ivyteam.ivy.process.program.ui.ProgramEditorUi;
 import ch.ivyteam.ivy.process.program.ui.ProgramUiBuilder;
+import ch.ivyteam.ivy.process.program.ui.select.SelectItem;
 import ch.ivyteam.ivy.request.RequestException;
 import ch.ivyteam.ivy.service.ServiceException;
 import ch.ivyteam.ivy.workflow.WorkflowSystemEvent;
@@ -28,7 +30,9 @@ public class WorkflowSystemEventListenerBean extends AbstractProcessStartEventBe
   @Override
   public void initialize(IProcessStartEventBeanRuntime eventRuntime, ProgramConfig programConfig) {
     super.initialize(eventRuntime, programConfig);
-    this.listener = new WorkflowSystemEventListener(programConfig.get(WORKFLOW_SYSTEM_EVENT_KEY));
+    String event = programConfig.get(WORKFLOW_SYSTEM_EVENT_KEY);
+    System.out.println("Initializing WorkflowSystemEventListener with event: " + event);
+    this.listener = new WorkflowSystemEventListener(event);
     eventRuntime.poll().disable();
   }
 
@@ -72,14 +76,13 @@ public class WorkflowSystemEventListenerBean extends AbstractProcessStartEventBe
 
   @Override
   public void editor(ProgramUiBuilder ui) {
-    ui.macroField(WORKFLOW_SYSTEM_EVENT_KEY)
+    ui.select(WORKFLOW_SYSTEM_EVENT_KEY)
+        .items(List.of(
+            SelectItem.of(WorkflowSystemEvent.TASK_CREATED, "Task Created", "✅️", ""),
+            SelectItem.of(WorkflowSystemEvent.TASK_CHANGED, "Task Changed", "✅️", ""),
+            SelectItem.of(WorkflowSystemEvent.CASE_CREATED, "Case Created", "📋️", ""),
+            SelectItem.of(WorkflowSystemEvent.CASE_CHANGED, "Case Changed", "📋️", "")))
         .label("System event to listen for")
         .create();
-    ui.text("Must be one of"
-        + "\n- " + WorkflowSystemEvent.TASK_CREATED
-        + "\n- " + WorkflowSystemEvent.TASK_CHANGED
-        + "\n- " + WorkflowSystemEvent.CASE_CREATED
-        + "\n- " + WorkflowSystemEvent.CASE_CHANGED)
-        .multiline().create();
   }
 }
