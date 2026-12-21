@@ -1,5 +1,5 @@
 {
-  "$schema" : "https://json-schema.axonivy.com/form/12.0.1/form.json",
+  "$schema" : "https://json-schema.axonivy.com/form/12.0.6/form.json",
   "id" : "a35c9de8-3e2a-49d4-b7a5-5edc08a80658",
   "components" : [ {
     "cid" : "text1",
@@ -12,14 +12,16 @@
     "type" : "Input",
     "config" : {
       "required" : "false",
-      "label" : "Name"
+      "label" : "Name",
+      "value" : "#{data.person.name}"
     }
   }, {
     "cid" : "input3",
     "type" : "Input",
     "config" : {
       "required" : "false",
-      "label" : "Lastname"
+      "label" : "Lastname",
+      "value" : "#{data.person.name}"
     }
   }, {
     "cid" : "input4",
@@ -27,6 +29,7 @@
     "config" : {
       "required" : "true",
       "label" : "EMail",
+      "value" : "#{data.person.email}",
       "type" : "EMAIL"
     }
   }, {
