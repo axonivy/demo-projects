@@ -16,8 +16,9 @@ finden Sie in unserer Dokumentation.
 
 ## Demo
 
-![Rule Engine Demo 1](screen1.png "Regel-Engine-Demo 1") ![Rule Engine Demo
-2](screen2.png "Regel-Engine-Demo 2")
+![Rule Engine Demo 1](screen1.png "![Rule Engine Demo 1]{1} ![Rule Engine Demo
+2](screen2.png "![Rule Engine Demo 1]{1} ![Rule Engine Demo 2]{2}")") ![Rule
+Engine Demo 2](screen2.png "![Rule Engine Demo 1]{1} ![Rule Engine Demo 2]{2}")
 
 ## Setup
 
@@ -29,11 +30,11 @@ Dazu gehen Sie wie folgt vor:
 1. Klicken Sie mit der rechten Maustaste auf Ihr Projekt und wählen Sie im
    Kontextmenü „ `-Eigenschaften“ „` “ aus.
 1. Wählen Sie links „ `“ (Java-Compiler-Konformitätsstufe) „` “
-   (Java-Compiler-Konformitätsstufe) und stellen Sie „ `Compiler compliance
-   level“ ( -Compiler-Konformitätsstufe) „`“ (Java-Compiler-Konformitätsstufe)
-   auf „ `“ (Java-Compiler-Konformitätsstufe) „11“
-   (Java-Compiler-Konformitätsstufe) ein.`
-1. Wählen Sie links „ `“ „Project Facets“ „` “ und stellen Sie die Facette „ `“
-   „Java“ „` “ auf die Version „ `“ „11“ „` “ ein.
+   (Java-Compiler-Konformitätsstufe) und stellen Sie „
+   `Compiler compliance level“ ( -Compiler-Konformitätsstufe) „`“
+   (Java-Compiler-Konformitätsstufe) auf „
+   `“ (Java-Compiler-Konformitätsstufe) „11“ (Java-Compiler-Konformitätsstufe) ein.`
+1. Wählen Sie links „ `“ „Project Facets“ „` “ und stellen Sie die Facette „
+   `“ „Java“ „` “ auf die Version „ `“ „11“ „` “ ein.
 1. Wenden Sie die Eigenschaften an und schließen Sie das Dialogfeld
    „Eigenschaften“.
