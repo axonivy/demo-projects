@@ -52,14 +52,13 @@
       "config" : {
         "output" : {
           "code" : [
-            "import com.google.gson.Gson;",
             "import ch.ivyteam.ivy.process.model.value.SignalCode;",
             "",
             "// create signal code",
             "SignalCode signalCode = SignalCode.of(\"admin:quit:\" + in.quitUserEvent.userKey);",
             "",
             "// serialize payload",
-            "String jsonSerializedPayload = new Gson().toJson(in.quitUserEvent);",
+            "String jsonSerializedPayload = ch.ivyteam.ivy.wfdemo.signal.SignalSerializer.toJson(in.quitUserEvent);",
             "",
             "// send signal",
             "ivy.wf.signals().create().data(jsonSerializedPayload).send(signalCode);",
