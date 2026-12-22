@@ -68,9 +68,9 @@
             "output" : {
               "code" : [
                 "import workflow.signal.QuitUserEvent;",
-                "import com.google.gson.Gson;",
+                "import ch.ivyteam.ivy.wfdemo.signal.SignalSerializer;",
                 "",
-                "out.quitUserEvent = new Gson().fromJson(signal.getSignalData() as String, QuitUserEvent.class) as QuitUserEvent;",
+                "out.quitUserEvent = SignalSerializer.fromJson(signal.getSignalData() as String, QuitUserEvent.class) as QuitUserEvent;",
                 "",
                 "ivy.task.setName(\"CANCEL TASK: \" + ivy.task.getName());"
               ]
@@ -118,9 +118,9 @@
           "map" : { },
           "code" : [
             "import workflow.signal.User;",
-            "import com.google.gson.Gson;",
+            "import ch.ivyteam.ivy.wfdemo.signal.SignalSerializer;",
             "",
-            "out.user = new Gson().fromJson(signal.getSignalData() as String, User.class) as User;",
+            "out.user = SignalSerializer.fromJson(signal.getSignalData() as String, User.class) as User;",
             "",
             "ivy.case.customFields().stringField(\"userKey\").set(out.user.userKey);",
             "ivy.case.customFields().stringField(\"userName\").set(out.user.name);"
@@ -182,9 +182,9 @@
             "output" : {
               "code" : [
                 "import workflow.signal.QuitUserEvent;",
-                "import com.google.gson.Gson;",
+                "import ch.ivyteam.ivy.wfdemo.signal.SignalSerializer;",
                 "",
-                "out.quitUserEvent = new Gson().fromJson(signal.getSignalData() as String, QuitUserEvent.class) as QuitUserEvent;",
+                "out.quitUserEvent = SignalSerializer.fromJson(signal.getSignalData() as String, QuitUserEvent.class) as QuitUserEvent;",
                 "",
                 "ivy.task.setName(\"CANCEL TASK: \" + ivy.task.getName());"
               ]
@@ -226,9 +226,9 @@
           "map" : { },
           "code" : [
             "import workflow.signal.User;",
-            "import com.google.gson.Gson;",
+            "import ch.ivyteam.ivy.wfdemo.signal.SignalSerializer;",
             "",
-            "out.user = new Gson().fromJson(signal.getSignalData() as String, User.class) as User;",
+            "out.user = SignalSerializer.fromJson(signal.getSignalData() as String, User.class) as User;",
             "",
             "ivy.case.customFields().stringField(\"userKey\").set(out.user.userKey);",
             "ivy.case.customFields().stringField(\"userName\").set(out.user.name);"
@@ -294,12 +294,12 @@
       "config" : {
         "output" : {
           "code" : [
-            "import com.google.gson.Gson;",
+            "import ch.ivyteam.ivy.wfdemo.signal.SignalSerializer;",
             "",
             "ivy.case.getBusinessCase().setName(\"3.1: New Employee: \" + in.user.name + \" [\" + in.user.userKey + \"]\");",
             "",
             "// send signal with json payload",
-            "String jsonSerializedPayload = new Gson().toJson(in.user);",
+            "String jsonSerializedPayload = SignalSerializer.toJson(in.user);",
             "ivy.wf.signals()",
             "    .create()",
             "    .makeCurrentTaskPersistent()",
