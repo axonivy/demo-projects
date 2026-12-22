@@ -68,7 +68,6 @@
           "code" : [
             "import ch.ivyteam.ivy.workflow.ICase;",
             "import ch.ivyteam.ivy.workflow.query.CaseQuery;",
-            "import com.fasterxml.jackson.databind.ser.PropertyFilter;",
             "",
             "CaseQuery query = CaseQuery.create().where()",
             "  .state().isEqual(ch.ivyteam.ivy.workflow.CaseState.RUNNING);",
