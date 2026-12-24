@@ -28,7 +28,7 @@ pipeline {
             sh "docker network create ${networkName}"
             docker.build("jsonserver", '-f build/json/Dockerfile .')
               .withRun("--network ${networkName} --network-alias jsonplaceholder") {
-                docker.image("selenium/standalone-firefox:4").withRun("-e START_XVFB=false --shm-size=2g --name ${seleniumName} --network ${networkName}") {
+                docker.image("selenium/standalone-firefox:4").withRun("-e START_XVFB=false -e SE_NODE_MAX_SESSIONS=4 -e SE_NODE_OVERRIDE_MAX_SESSIONS=true --shm-size=2g --name ${seleniumName} --network ${networkName}") {
                 docker.build('maven-selenium').inside("--name ${ivyName} --network ${networkName}") {
                   def workspace = pwd()
                   def phase = isReleasingBranch() ? 'deploy' : 'verify'
