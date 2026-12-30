@@ -27,8 +27,7 @@
       ],
       "settings": {
         "axonivy.engine.runByExtension": false,
-        "axonivy.engine.url": "http://localhost:8080/",
-        "java.jdt.ls.java.home": "/usr/local/sdkman/candidates/java/current"
+        "axonivy.engine.url": "http://localhost:8080/"
       }
     }
   }
