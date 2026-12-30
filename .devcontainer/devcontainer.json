@@ -8,6 +8,7 @@
   "remoteUser": "vscode",
   "updateRemoteUserUID": false,
   "onCreateCommand": "sudo chown vscode:vscode /home/vscode/.m2 /home/vscode/.m2/repository",
+  "updateContentCommand": "mvn dependency:resolve --batch-mode -T 1C -pl '!:ivy-demos-app'",
   "features": {
     "ghcr.io/devcontainers/features/java:1": {
       "version": "25",
