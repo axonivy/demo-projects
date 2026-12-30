@@ -9,10 +9,6 @@
   "updateRemoteUserUID": false,
   "onCreateCommand": "sudo chown vscode:vscode /home/vscode/.m2 /home/vscode/.m2/repository",
   "updateContentCommand": "mvn dependency:resolve --batch-mode -T 1C -pl '!:ivy-demos-app'",
-  "forwardPorts": [8080],
-  "portsAttributes": {
-    "8080": { "label": "Axon Ivy Engine", "onAutoForward": "silent" }
-  },
   "features": {
     "ghcr.io/devcontainers/features/java:1": {
       "version": "25",
@@ -22,14 +18,9 @@
   },
   "customizations": {
     "vscode": {
-      "extensions": [
-        "axonivy.vscode-designer-15-1@prerelease",
-        "redhat.java",
-        "vscjava.vscode-java-debug",
-        "vscjava.vscode-java-test",
-        "vscjava.vscode-maven"
-      ],
+      "extensions": ["axonivy.vscode-designer-15-1@prerelease"],
       "settings": {
+        "remote.restoreForwardedPorts": false,
         "axonivy.engine.runByExtension": false,
         "axonivy.engine.url": "http://localhost:8080/"
       }
